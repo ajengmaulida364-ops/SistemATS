@@ -1,0 +1,801 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #26352e;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 245px;
+    background: #164c37;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 35px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: #ffffff;
+    color: #164c37;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 19px;
+}
+
+.brand small {
+    color: #c6ddd1;
+}
+
+.menu-label {
+    font-size: 11px;
+    color: #b9d1c5;
+    letter-spacing: 1px;
+    margin: 10px 10px 15px;
+}
+
+.menu {
+    display: block;
+    text-decoration: none;
+    color: #dcebe3;
+    padding: 13px 12px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.menu:hover,
+.menu.active {
+    background: #28664d;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 17px 12px;
+    background: #225c43;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-bottom small {
+    color: #c8ddd2;
+    font-size: 12px;
+}
+
+/* Konten utama */
+.main-content {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 30px 36px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    font-size: 23px;
+    color: #174c36;
+    margin-bottom: 7px;
+}
+
+.topbar p,
+.section-heading p,
+.welcome p {
+    color: #7b8981;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.period {
+    background: #e2eee7;
+    color: #225c43;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #174c36, #327b58);
+    color: white;
+    padding: 27px;
+    border-radius: 13px;
+    margin-bottom: 23px;
+}
+
+.welcome h2 {
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.welcome p {
+    color: #e1eee6;
+}
+
+/* Kartu statistik */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 11px;
+    border: 1px solid #e9eeeb;
+    box-shadow: 0 3px 12px rgba(20, 60, 40, 0.04);
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: #718078;
+    margin: 12px 0 8px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.stat-card small {
+    color: #8b9890;
+    font-size: 11px;
+}
+
+.stat-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    background: #e8f2ec;
+    color: #246443;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.low .stat-icon {
+    background: #e5f4e9;
+    color: #26834c;
+}
+
+.medium .stat-icon {
+    background: #fff3dc;
+    color: #b77a16;
+}
+
+.high .stat-icon {
+    background: #fce8e8;
+    color: #c33e3e;
+}
+
+/* Bagian dashboard */
+.section {
+    margin-bottom: 34px;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    color: #244a37;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e9eeeb;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(20, 60, 40, 0.04);
+}
+
+.chart-panel {
+    padding: 22px;
+}
+
+.chart-panel h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.panel-description {
+    font-size: 12px;
+    color: #849087;
+    line-height: 1.6;
+}
+
+.chart-container {
+    height: 260px;
+    margin-top: 18px;
+    position: relative;
+}
+
+/* Karakteristik cluster */
+.cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.cluster-card {
+    padding: 20px;
+    border-top: 4px solid #3b9b70;
+}
+
+.cluster-2 {
+    border-top-color: #e8ad45;
+}
+
+.cluster-3 {
+    border-top-color: #d95c5c;
+}
+
+.cluster-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.cluster-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #849087;
+    font-weight: bold;
+}
+
+.cluster-title h3 {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.cluster-number {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #e5f4e9;
+    color: #26834c;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.cluster-2 .cluster-number {
+    background: #fff3dc;
+    color: #b77a16;
+}
+
+.cluster-3 .cluster-number {
+    background: #fce8e8;
+    color: #c33e3e;
+}
+
+.profile-list {
+    margin-top: 18px;
+}
+
+.profile-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0ee;
+    font-size: 12px;
+}
+
+.profile-list span {
+    color: #77847b;
+}
+
+.profile-total {
+    font-weight: bold;
+}
+
+.profile-total strong {
+    color: #174c36;
+}
+
+.interpretation {
+    background: #f4f8f5;
+    color: #596b60;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Tabel */
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.download-btn,
+.filter-form button {
+    background: #174c36;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.download-btn:hover,
+.filter-form button:hover {
+    background: #28664d;
+}
+
+.table-panel {
+    padding: 20px;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.filter-form input,
+.filter-form select {
+    padding: 11px 12px;
+    border: 1px solid #dce4de;
+    border-radius: 7px;
+    font-size: 12px;
+    background: white;
+}
+
+.filter-form input {
+    min-width: 220px;
+}
+
+.reset-btn {
+    text-decoration: none;
+    color: #596b60;
+    background: #edf2ee;
+    padding: 11px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+thead {
+    background: #174c36;
+    color: white;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    text-align: center;
+    border-bottom: 1px solid #edf0ee;
+}
+
+tbody tr:hover {
+    background: #f6faf7;
+}
+
+.region-name {
+    font-weight: bold;
+    color: #344b3d;
+}
+
+.priority {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.priority-1 {
+    background: #e5f4e9;
+    color: #26834c;
+}
+
+.priority-2 {
+    background: #fff3dc;
+    color: #a66d0c;
+}
+
+.priority-3 {
+    background: #fce8e8;
+    color: #c33e3e;
+}
+
+.empty {
+    color: #89958d;
+    padding: 25px;
+}
+
+.table-footer {
+    margin-top: 15px;
+    color: #829087;
+    font-size: 11px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #718078;
+    font-size: 12px;
+    border-top: 1px solid #e4ebe6;
+}
+
+footer p {
+    margin-top: 7px;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cluster-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 14px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filter-form {
+        flex-direction: column;
+    }
+
+    .filter-form input,
+    .filter-form select {
+        width: 100%;
+    }
+}
+
+
+/* Penyesuaian dengan index.html */
+
+/* Sidebar */
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.sidebar .sidebar-subtitle {
+    color: #c6ddd1;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+.sidebar nav a {
+    display: block;
+    text-decoration: none;
+    color: #dcebe3;
+    padding: 13px 12px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover {
+    background: #28664d;
+    color: white;
+}
+
+/* Header */
+.topbar h2 {
+    font-size: 23px;
+    color: #174c36;
+}
+
+.topbar span {
+    background: #e2eee7;
+    color: #225c43;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* Welcome */
+.welcome h1 {
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+/* Kartu statistik */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 32px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 11px;
+    border: 1px solid #e9eeeb;
+    box-shadow: 0 3px 12px rgba(20, 60, 40, 0.04);
+}
+
+.card p {
+    color: #718078;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 30px;
+}
+
+.card.rendah {
+    border-top: 4px solid #26834c;
+}
+
+.card.sedang {
+    border-top: 4px solid #e8ad45;
+}
+
+.card.tinggi {
+    border-top: 4px solid #d95c5c;
+}
+
+/* Grafik */
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e9eeeb;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(20, 60, 40, 0.04);
+}
+
+.panel h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.panel canvas {
+    max-height: 280px;
+}
+
+/* Karakteristik cluster */
+.cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.cluster-grid .panel {
+    border-top: 4px solid #3b9b70;
+}
+
+.cluster-grid .panel:nth-child(2) {
+    border-top-color: #e8ad45;
+}
+
+.cluster-grid .panel:nth-child(3) {
+    border-top-color: #d95c5c;
+}
+
+.cluster-grid .panel p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0ee;
+    font-size: 12px;
+}
+
+/* Pencarian dan tabel */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+form input,
+form select {
+    padding: 11px 12px;
+    border: 1px solid #dce4de;
+    border-radius: 7px;
+    font-size: 12px;
+    background: white;
+}
+
+form button {
+    background: #174c36;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    cursor: pointer;
+}
+
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+.priority {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.priority-1 {
+    background: #e5f4e9;
+    color: #26834c;
+}
+
+.priority-2 {
+    background: #fff3dc;
+    color: #a66d0c;
+}
+
+.priority-3 {
+    background: #fce8e8;
+    color: #c33e3e;
+}
+
+/* Tampilan responsif */
+@media (max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cluster-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        position: relative;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 14px;
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

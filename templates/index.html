@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Prioritas ATS Banyuwangi</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>SPK ATS</h2>
+        <p class="sidebar-subtitle">Kabupaten Banyuwangi</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#grafik">Grafik Clustering</a>
+            <a href="#karakteristik">Karakteristik Cluster</a>
+            <a href="#data">Data Kecamatan</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Dashboard Sistem Pendukung Keputusan</h2>
+            <span>Periode Oktober 2025</span>
+        </header>
+
+        <section id="dashboard" class="welcome">
+            <h1>Sistem Prioritas Penanganan Anak Tidak Sekolah</h1>
+            <p>
+                Hasil pengelompokan kecamatan di Kabupaten Banyuwangi
+                menggunakan metode K-Means.
+            </p>
+        </section>
+
+        <section class="cards">
+            <div class="card">
+                <p>Total Kecamatan</p>
+                <h2>{{ total }}</h2>
+            </div>
+            <div class="card rendah">
+                <p>Prioritas Rendah</p>
+                <h2>{{ jumlah_rendah }}</h2>
+            </div>
+            <div class="card sedang">
+                <p>Prioritas Sedang</p>
+                <h2>{{ jumlah_sedang }}</h2>
+            </div>
+            <div class="card tinggi">
+                <p>Prioritas Tinggi</p>
+                <h2>{{ jumlah_tinggi }}</h2>
+            </div>
+        </section>
+
+        <section id="grafik" class="section">
+            <h2>Visualisasi Hasil Clustering</h2>
+
+            <div class="chart-grid">
+                <div class="panel">
+                    <h3>Jumlah Kecamatan per Cluster</h3>
+                    <canvas id="clusterChart"></canvas>
+                </div>
+
+                <div class="panel">
+                    <h3>Rata-rata Total ATS per Cluster</h3>
+                    <canvas id="atsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="karakteristik" class="section">
+            <h2>Karakteristik Cluster</h2>
+
+            <div class="cluster-grid">
+                {% for item in karakteristik %}
+                <div class="panel">
+                    <h3>Cluster {{ item.Cluster }}</h3>
+                    <p>Jumlah Kecamatan:
+                        <strong>{{ item.Jumlah_Kecamatan }}</strong>
+                    </p>
+                    <p>Rata-rata DO:
+                        <strong>{{ item.Rata_DO }}</strong>
+                    </p>
+                    <p>Rata-rata LTM:
+                        <strong>{{ item.Rata_LTM }}</strong>
+                    </p>
+                    <p>Rata-rata BPB:
+                        <strong>{{ item.Rata_BPB }}</strong>
+                    </p>
+                    <p>Rata-rata Total ATS:
+                        <strong>{{ item.Rata_Total_ATS }}</strong>
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="data" class="section">
+            <div class="section-heading">
+                <h2>Data Hasil Clustering K-Means</h2>
+                <a href="{{ url_for('download_excel') }}" class="download-btn">
+                    Unduh Excel
+                </a>
+            </div>
+
+            <form method="GET" action="/">
+                <input
+                    type="text"
+                    name="keyword"
+                    placeholder="Cari nama kecamatan..."
+                    value="{{ keyword }}"
+                >
+
+                <select name="kategori">
+                    <option value="">Semua Prioritas</option>
+                    <option value="Prioritas Rendah"
+                        {% if kategori == "Prioritas Rendah" %}selected{% endif %}>
+                        Prioritas Rendah
+                    </option>
+                    <option value="Prioritas Sedang"
+                        {% if kategori == "Prioritas Sedang" %}selected{% endif %}>
+                        Prioritas Sedang
+                    </option>
+                    <option value="Prioritas Tinggi"
+                        {% if kategori == "Prioritas Tinggi" %}selected{% endif %}>
+                        Prioritas Tinggi
+                    </option>
+                </select>
+
+                <button type="submit">Cari Data</button>
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kecamatan</th>
+                            <th>DO</th>
+                            <th>LTM</th>
+                            <th>BPB</th>
+                            <th>Total ATS</th>
+                            <th>Cluster</th>
+                            <th>Kategori</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in data %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ item.Wilayah }}</td>
+                            <td>{{ item.DO }}</td>
+                            <td>{{ item.LTM }}</td>
+                            <td>{{ item.BPB }}</td>
+                            <td>{{ item.Total_ATS }}</td>
+                            <td>C{{ item.Cluster }}</td>
+                            <td>
+                                <span class="priority priority-{{ item.Cluster }}">
+                                    {{ item.Kategori }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8">Data tidak ditemukan.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            Sistem Pendukung Keputusan Penentuan Prioritas Penanganan ATS
+            Kabupaten Banyuwangi
+        </footer>
+    </main>
+</div>
+
+<script>
+    const labelsCluster = {{ labels_cluster | tojson }};
+    const jumlahCluster = {{ jumlah_cluster | tojson }};
+    const rataATS = {{ rata_ats | tojson }};
+
+    new Chart(document.getElementById("clusterChart"), {
+        type: "doughnut",
+        data: {
+            labels: labelsCluster,
+            datasets: [{
+                data: jumlahCluster
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true
+        }
+    });
+
+    new Chart(document.getElementById("atsChart"), {
+        type: "bar",
+        data: {
+            labels: labelsCluster,
+            datasets: [{
+                label: "Rata-rata Total ATS",
+                data: rataATS
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

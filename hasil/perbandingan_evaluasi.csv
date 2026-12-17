@@ -1,0 +1,6 @@
+K,Centroid Awal,SSE,Silhouette Score,Jumlah Iterasi,Ukuran Cluster,Rata-rata Total ATS per Cluster,Keterangan
+2,"Kabat, Wongsorejo",76807.09722222222,0.5116219306083711,5,"16, 9","146.00, 349.44",
+3,"Kabat, Kalipuro, Banyuwangi",48509.375,0.5369693297020636,3,"16, 7, 2","146.00, 330.00, 417.50",Nilai Silhouette tertinggi
+4,"Kabat, Kalipuro, Banyuwangi, Siliragung",37285.049999999996,0.41920859643270014,5,"5, 6, 2, 12","210.80, 339.50, 417.50, 129.58",
+5,"Kabat, Kalipuro, Banyuwangi, Siliragung, Blimbingsari",30552.444444444445,0.36695285713916015,3,"6, 4, 2, 4, 9","222.17, 377.75, 417.50, 181.25, 119.67",
+6,"Kabat, Kalipuro, Banyuwangi, Siliragung, Blimbingsari, Genteng",23650.694444444445,0.4159299222336867,2,"4, 4, 2, 4, 9, 2","195.25, 377.75, 417.50, 181.25, 119.67, 276.00",
